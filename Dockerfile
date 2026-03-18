@@ -10,7 +10,8 @@ RUN pip install pyyaml scipy scikit-image imageio imageio-ffmpeg \
 RUN mkdir -p /tpsmm/checkpoints && \
     gdown --folder "https://drive.google.com/drive/folders/1pNDo1ODQIb5HVObRtCmubqJikmR7VVLT" \
     -O /tpsmm/checkpoints/ && \
-    find /tpsmm/checkpoints -name '*.pth.tar' ! -name 'ted.pth.tar' -delete
+    mv /tpsmm/checkpoints/Thin-Plate-Spline-Motion-Model/ted.pth.tar /tpsmm/checkpoints/ted.pth.tar && \
+    rm -rf /tpsmm/checkpoints/Thin-Plate-Spline-Motion-Model
 
 COPY handler.py /handler.py
 
